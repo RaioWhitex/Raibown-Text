@@ -1,0 +1,49 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ════════════════════════
+   TEXTO RAINBOW ANIMADO
+════════════════════════ */
+.rainbow-text {
+  font-size: clamp(60px, 12vw, 120px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+
+  /* Gradiente aplicado ao texto */
+  background: linear-gradient(
+    90deg,
+    #ff0000,
+    #ff7700,
+    #ffff00,
+    #00cc44,
+    #00ccff,
+    #0055ff,
+    #aa00ff,
+    #ff0000
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Animação do gradiente deslizando */
+  animation: rainbow-slide 4s linear infinite;
+}
+
+@keyframes rainbow-slide {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
